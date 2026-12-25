@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="player_controls_tickle_timeout_ms">4000</integer>
+</resources>

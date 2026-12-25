@@ -68,16 +68,6 @@ open class BasePlayerFragment : VideoSupportFragment() {
                 skipsPart?.update(player?.currentPosition ?: 0)
             }
         }
-
-        fadeCompleteListener = object : OnFadeCompleteListener() {
-
-            override fun onFadeInComplete() {
-                super.onFadeInComplete()
-                // workaround for hiding controls when user click "enter"
-                isControlsOverlayAutoHideEnabled = false
-                isControlsOverlayAutoHideEnabled = true
-            }
-        }
     }
 
     override fun onVideoSizeChanged(videoWidth: Int, videoHeight: Int) {

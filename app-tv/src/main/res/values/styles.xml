@@ -35,6 +35,8 @@
 
         <item name="rowHorizontalDescriptionStyle">@style/AppTheme.Widget.Description.Row</item>
         <item name="itemsVerticalDescriptionStyle">@style/AppTheme.Widget.Description.Grid</item>
+
+        <item name="playbackControlsAutoHideTickleTimeout">@integer/player_controls_tickle_timeout_ms</item>
     </style>
 
     <style name="AppTheme.Splash" parent="AppTheme">

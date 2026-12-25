@@ -58,6 +58,7 @@ import ru.radiationx.data.datasource.holders.HistoryHolder
 import ru.radiationx.data.datasource.holders.MenuHolder
 import ru.radiationx.data.datasource.holders.PreferencesHolder
 import ru.radiationx.data.datasource.holders.ReleaseUpdateHolder
+import ru.radiationx.data.datasource.holders.SearchHistoryHolder
 import ru.radiationx.data.datasource.holders.SocialAuthHolder
 import ru.radiationx.data.datasource.holders.TeamsHolder
 import ru.radiationx.data.datasource.holders.UserHolder
@@ -93,6 +94,7 @@ import ru.radiationx.data.datasource.storage.HistoryStorage
 import ru.radiationx.data.datasource.storage.MenuStorage
 import ru.radiationx.data.datasource.storage.PreferencesStorage
 import ru.radiationx.data.datasource.storage.ReleaseUpdateStorage
+import ru.radiationx.data.datasource.storage.SearchHistoryStorage
 import ru.radiationx.data.datasource.storage.SocialAuthStorage
 import ru.radiationx.data.datasource.storage.TeamsStorage
 import ru.radiationx.data.datasource.storage.UserStorage
@@ -175,6 +177,7 @@ class DataModule(context: Context) : QuillModule() {
         singleImpl<PreferencesHolder, PreferencesStorage>()
         singleImpl<EpisodesCheckerHolder, EpisodesCheckerStorage>()
         singleImpl<HistoryHolder, HistoryStorage>()
+        singleImpl<SearchHistoryHolder, SearchHistoryStorage>()
         singleImpl<ReleaseUpdateHolder, ReleaseUpdateStorage>()
         singleImpl<GenresHolder, GenresStorage>()
         singleImpl<YearsHolder, YearsStorage>()

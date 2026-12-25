@@ -21,6 +21,7 @@ import ru.radiationx.anilibria.common.LibriaCard
 import ru.radiationx.anilibria.common.LinkCard
 import ru.radiationx.anilibria.common.LoadingCard
 import ru.radiationx.anilibria.common.RowDiffCallback
+import ru.radiationx.anilibria.common.SearchQueryCard
 import ru.radiationx.anilibria.extension.applyCard
 import ru.radiationx.anilibria.extension.createCardsRowBy
 import ru.radiationx.anilibria.screen.details.DetailsViewModel
@@ -45,6 +46,7 @@ class SuggestionsFragment : SearchSupportFragment(), SearchSupportFragment.Searc
 
     private val rowsViewModel by viewModel<SuggestionsRowsViewModel>()
     private val resultViewModel by viewModel<SuggestionsResultViewModel>()
+    private val historyViewModel by viewModel<SuggestionsHistoryViewModel>()
     private val recommendsViewModel by viewModel<SuggestionsRecommendsViewModel>()
 
     private val backgroundManager by inject<GradientBackgroundManager>()
@@ -61,6 +63,7 @@ class SuggestionsFragment : SearchSupportFragment(), SearchSupportFragment.Searc
 
         viewLifecycleOwner.lifecycle.addObserver(rowsViewModel)
         viewLifecycleOwner.lifecycle.addObserver(resultViewModel)
+        viewLifecycleOwner.lifecycle.addObserver(historyViewModel)
         viewLifecycleOwner.lifecycle.addObserver(recommendsViewModel)
 
         backgroundManager.clearGradient()
@@ -77,6 +80,10 @@ class SuggestionsFragment : SearchSupportFragment(), SearchSupportFragment.Searc
 
                 is SuggestionsResultViewModel -> when (item) {
                     is LibriaCard -> resultViewModel.onCardClick(item)
+                }
+
+                is SuggestionsHistoryViewModel -> when (item) {
+                    is SearchQueryCard -> setSearchQuery(item.query, true)
                 }
             }
         }
@@ -160,6 +167,7 @@ class SuggestionsFragment : SearchSupportFragment(), SearchSupportFragment.Searc
 
     private fun getViewModel(rowId: Long): ViewModel? = when (rowId) {
         SuggestionsRowsViewModel.RESULT_ROW_ID -> resultViewModel
+        SuggestionsRowsViewModel.HISTORY_ROW_ID -> historyViewModel
         SuggestionsRowsViewModel.RECOMMENDS_ROW_ID -> recommendsViewModel
         else -> null
     }
@@ -172,6 +180,11 @@ class SuggestionsFragment : SearchSupportFragment(), SearchSupportFragment.Searc
         DetailsViewModel.RELEASE_ROW_ID -> createHeaderRowBy(
             rowId,
             viewModel as SuggestionsResultViewModel
+        )
+
+        SuggestionsRowsViewModel.HISTORY_ROW_ID -> createHistoryRowBy(
+            rowId,
+            viewModel as SuggestionsHistoryViewModel
         )
 
         else -> createCardsRowBy(rowId, rowsAdapter, viewModel as BaseCardsViewModel)
@@ -197,8 +210,20 @@ class SuggestionsFragment : SearchSupportFragment(), SearchSupportFragment.Searc
         return row
     }
 
+    private fun createHistoryRowBy(
+        rowId: Long,
+        viewModel: SuggestionsHistoryViewModel,
+    ): Row {
+        val cardsAdapter = ArrayObjectAdapter(CardPresenterSelector(null))
+        val row = ListRow(rowId, HeaderItem("История поиска"), cardsAdapter)
+        subscribeTo(viewModel.historyData) {
+            cardsAdapter.setItems(it, CardDiffCallback)
+        }
+        return row
+    }
+
     override fun onQueryTextSubmit(query: String?): Boolean {
-        resultViewModel.onQueryChange(query.orEmpty())
+        resultViewModel.onQuerySubmit(query.orEmpty())
         return true
     }
 

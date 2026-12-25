@@ -5,6 +5,7 @@ import androidx.leanback.widget.PresenterSelector
 import ru.radiationx.anilibria.common.LibriaCard
 import ru.radiationx.anilibria.common.LinkCard
 import ru.radiationx.anilibria.common.LoadingCard
+import ru.radiationx.anilibria.common.SearchQueryCard
 
 class CardPresenterSelector(
     private val linkBindListener: (() -> Unit)?,
@@ -22,6 +23,7 @@ class CardPresenterSelector(
             is LibriaCard -> LibriaCardPresenter()
             is LinkCard -> LinkCardPresenter(linkBindListener)
             is LoadingCard -> LoadingCardPresenter()
+            is SearchQueryCard -> SearchQueryCardPresenter()
             else -> throw RuntimeException("No presenter for $item")
         }
         return presentersMap.getValue(item::class.java)

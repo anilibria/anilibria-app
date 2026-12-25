@@ -4,9 +4,11 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 import ru.radiationx.anilibria.common.LibriaCard
 import ru.radiationx.anilibria.common.LibriaCardRouter
 import ru.radiationx.anilibria.screen.LifecycleViewModel
+import ru.radiationx.data.datasource.holders.SearchHistoryHolder
 import ru.radiationx.data.entity.domain.search.Suggestions
 import ru.radiationx.data.repository.SearchRepository
 import ru.radiationx.shared_app.controllers.loadersearch.SearchLoader
@@ -16,6 +18,7 @@ import javax.inject.Inject
 
 class SuggestionsResultViewModel @Inject constructor(
     private val searchRepository: SearchRepository,
+    private val searchHistoryHolder: SearchHistoryHolder,
     private val cardRouter: LibriaCardRouter,
     private val suggestionsController: SuggestionsController,
 ) : LifecycleViewModel() {
@@ -46,8 +49,21 @@ class SuggestionsResultViewModel @Inject constructor(
         searchLoader.onNewQuery(Query(query))
     }
 
+    fun onQuerySubmit(query: String) {
+        onQueryChange(query)
+        saveQuery(Query(query))
+    }
+
     fun onCardClick(item: LibriaCard) {
+        searchLoader.getQuery()?.also { saveQuery(it) }
         cardRouter.navigate(item)
+    }
+
+    private fun saveQuery(query: Query) {
+        if (query.isEmpty()) return
+        viewModelScope.launch {
+            searchHistoryHolder.putQuery(query.query)
+        }
     }
 
     private fun showItems(result: SuggestionsController.SearchResult) {
